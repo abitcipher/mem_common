@@ -45,6 +45,7 @@ free Apple ID it must be refreshed every 7 days). Step by step, and what works o
 | [presentations/](presentations/) | The MEM presentation, in English and Ukrainian (PDF) |
 | [docs/install-ios.md](docs/install-ios.md) | Installing the iPhone beta, and what works on iPhone so far |
 | [docs/mini-apps.md](docs/mini-apps.md) | Building a Mini App: a small app inside MEM that talks to your service end to end |
+| [spec/botd-link.md](spec/botd-link.md) | The local link between a Mini App's service and its MEM node, `mem-botd` (CC BY 4.0), for writing a client in any language |
 | [SECURITY.md](SECURITY.md) | How to report a vulnerability |
 
 ### License

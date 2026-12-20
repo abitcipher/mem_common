@@ -62,7 +62,9 @@ the sample as a template.
   push, which nobody asked for. A `state` update merges into the screen's `data`; a `data`
   update is delivered as is, to a web page.
 - **Your service** never handles keys or channels. A small node, `mem-botd`, runs next to it
-  and does all of MEM. Your service talks JSON with it over a WebSocket on the same machine.
+  and does all of MEM. Your service talks JSON with it over a WebSocket on the same machine
+  ([the local link](../spec/botd-link.md)). For Elixir, the
+  [`mem_bot`](https://hex.pm/packages/mem_bot) package is a ready client.
 
 ## 2. What you need
 
