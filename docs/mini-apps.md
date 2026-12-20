@@ -284,8 +284,8 @@ floats.
 An answer is not delivered at once if the phone is offline. It travels like any MEM message
 and arrives when the phone is reachable.
 
-**In Elixir**, copy `samples/miniapp-poll/service/lib/mem_bot.ex` into your project, add it to
-your supervision tree and implement one callback:
+**In Elixir**, add the [`mem_bot`](https://hex.pm/packages/mem_bot) package
+(`{:mem_bot, "~> 0.1"}`), start it in your supervision tree and implement one callback:
 
 ```elixir
 children = [
