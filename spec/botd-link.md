@@ -36,7 +36,8 @@ Every message is an object with a `type`.
 
 ```json
 { "type": "request", "user": "<64 hex digits>", "id": "<32 hex digits>",
-  "action": "count", "data": { "value": [] } }
+  "action": "count", "data": { "value": [] },
+  "sent_at": 1792022400000, "age_ms": 600000, "received_at": 1792023000000 }
 ```
 
 - `user`: the user's **persona** for this service: a separate identity that MEM makes for this
@@ -46,6 +47,20 @@ Every message is an object with a `type`.
 - `action`: one of the actions declared in the package.
 - `data`: the request's data. On an honest phone it matched the action's JSON Schema before it
   was sent, but treat it as untrusted.
+- `sent_at`, `age_ms`, `received_at` (integers, milliseconds; `sent_at` and `received_at` since
+  the Unix epoch): when the request was made, as far as the node can tell. None of them is
+  proof of when something happened on the phone:
+  - `sent_at` is the time in the message's id, inside the signed payload: nobody on the way
+    can change it, but it is read from the phone's clock, which the phone's owner may set to
+    anything.
+  - `age_ms` is how long the request travelled, as each hand that held it measured on its own
+    clock (a wrong date on the phone does not change it). It is not signed: any hand that
+    carried it could change it.
+  - `received_at` is the node's own clock when the request arrived. The node may hold requests
+    while the service is away, so it can be earlier than when the service gets them.
+
+  A service that records when something happened should keep its own time as well, and
+  check the phone's against `received_at − age_ms`.
 
 `ok` and `error`, one per `update` the service sent, in order:
 

@@ -254,11 +254,17 @@ greets you:
 
 ```json
 {"type": "request", "user": "<64 hex>", "id": "<32 hex>", "action": "vote",
- "data": {"choice": "pasta"}}
+ "data": {"choice": "pasta"},
+ "sent_at": 1792022400000, "age_ms": 600000, "received_at": 1792023000000}
 ```
 
 `user` is the persona of that user for your service. Use it as the user's key in your
 database. It stays the same for as long as they keep your Mini App installed.
+
+`sent_at` is the phone's clock when the request was made, `age_ms` how long it travelled and
+`received_at` the node's clock on arrival (milliseconds). The phone's clock is only its owner's
+claim: if your service records when something happened, keep your own time too and compare
+the phone's with `received_at − age_ms` (see the spec of the local link).
 
 **Answer** with an update that names the request:
 
