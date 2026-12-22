@@ -237,7 +237,7 @@ import mem.inputs;
 TextInput(label: "Name", maxLength: 40, onSubmitted: event "rename" {}),
 ```
 
-Keep the screen under 64 KiB.
+Keep the screen under 256 KiB (64 KiB for phones with MEM up to mem.116).
 
 ## 6. Step 4: the service
 
@@ -442,15 +442,18 @@ travel through MEM end to end; only loading the page itself uses the Internet.
 | Package id | 64 bytes |
 | Name / description | 48 / 280 bytes |
 | Component | 2 MiB |
-| Screen (`ui.rfwtxt`) | 64 KiB |
-| Actions | 32, names up to 64 bytes |
-| One schema / all schemas | 16 KiB / 64 KiB |
+| Screen (`ui.rfwtxt`) | 256 KiB ¹ |
+| Actions | 128 ¹, names up to 64 bytes |
+| One schema / all schemas | 16 KiB / 256 KiB ¹ |
 | Request lifetime | 1 hour to 30 days (default: as MEM messages) |
 | Request data | 16 KiB, no floats, ≤ 8 levels, ≤ 1024 items per list or object |
 | Update body | 30 KiB, same rules |
 | Pushes | 32 a day to each user |
 | Web origins | 8, each up to 256 bytes, `https://` |
 | Mini Apps per phone | 64 |
+
+¹ MEM up to mem.116 allows 32 actions, a screen of 64 KiB and 64 KiB of schemas in all, and
+refuses a package with more. Stay within those until your users have updated MEM.
 
 ## 13. Errors
 
