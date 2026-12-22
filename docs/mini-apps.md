@@ -121,6 +121,7 @@ so your service gets only well-formed input. Still treat it as untrusted.
 
 ```json
 {
+  "title": "Vote for a lunch",
   "type": "object",
   "required": ["choice"],
   "properties": { "choice": { "enum": ["soup", "pasta", "salad"] } },
@@ -131,7 +132,7 @@ so your service gets only well-formed input. Still treat it as untrusted.
 `results.schema.json`, for an action without data:
 
 ```json
-{ "type": "object", "maxProperties": 0 }
+{ "title": "See the votes", "type": "object", "maxProperties": 0 }
 ```
 
 Optionally, a **state schema** describes what your answers must look like. The phone checks
@@ -156,6 +157,21 @@ every `state` update against it and drops updates that do not match.
   "additionalProperties": false
 }
 ```
+
+**Say what each action is for**, in the schema's `title`; the user reads it before installing.
+Other languages go into `x-titles`, by language code:
+
+```json
+{
+  "title": "Vote for a lunch",
+  "x-titles": { "uk": "Проголосувати за обід" },
+  "type": "object"
+}
+```
+
+Write it as the user would say it, in at most 80 characters. Actions with the same title show
+as one line, so give one title to everything that only loads screens or lists. `pack`
+refuses an action without a title.
 
 Rules for all data:
 
@@ -388,9 +404,10 @@ user.
 3. Open the top-right menu, then **Mini Apps → Install from file**, and choose the file.
 4. MEM shows what the package is and may do before installing, on one screen: its name,
    version and description, what it can do (send to your service, scan, take photos, open web
-   pages), your service's and the developer's fingerprints. What each action sends, and how
-   long its requests live, is one tap away under *All requests*. The user confirms. Keep the
-   description to a sentence or two, so everything fits.
+   pages), your service's and the developer's fingerprints. *What it sends* lists the titles of
+   your actions (step 2); its *Details* tab has every action by name, with its data and how long
+   its requests live. The user confirms. Keep the description to a sentence or two, so
+   everything fits.
 5. The Mini App appears in the list, "Linking…" until your node has accepted its persona, then
    "Linked". Open it: the screen shows your state, and the requests on their way are listed
    under it with how the last answer travelled.
@@ -501,6 +518,7 @@ When installing:
 ## 15. Checklist before you publish
 
 - [ ] The `mem-botd` profile is backed up; the node runs as a service with a reachable hub.
+- [ ] Every action has a `title` that says what it is for.
 - [ ] Every action has a strict schema (`additionalProperties: false`, `required`, enums).
 - [ ] A state schema matches every answer you send; no floats anywhere.
 - [ ] Opening the screen sends a request that returns the full state.
