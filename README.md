@@ -22,8 +22,8 @@ where your safety depends on it.
 Download the APK for your phone from the latest release on the
 [Releases page](../../releases/latest):
 
-- [`arm64-v8a`](https://github.com/abitcipher/mem_common/releases/download/mem.107/mem-107-arm64-v8a.apk): nearly all phones from the last ten years;
-- [`armeabi-v7a`](https://github.com/abitcipher/mem_common/releases/download/mem.107/mem-107-armeabi-v7a.apk): older 32-bit phones;
+- [`arm64-v8a`](https://github.com/abitcipher/mem_common/releases/download/mem.120/mem-120-arm64-v8a.apk): nearly all phones from the last ten years;
+- [`armeabi-v7a`](https://github.com/abitcipher/mem_common/releases/download/mem.120/mem-120-armeabi-v7a.apk): older 32-bit phones;
 - `x86_64`: emulators.
 
 Compare the file with `SHA256SUMS` and the signing certificate in the release notes
@@ -32,7 +32,7 @@ install over the previous version. Only the newest release is kept here.
 
 ### Install on iPhone (beta, iOS 15 and later)
 
-[`mem-107-ios-unsigned.ipa`](https://github.com/abitcipher/mem_common/releases/download/mem.107/mem-107-ios-unsigned.ipa)
+[`mem-120-ios-unsigned.ipa`](https://github.com/abitcipher/mem_common/releases/download/mem.120/mem-120-ios-unsigned.ipa)
 is not signed: install it with AltStore, SideStore or Sideloadly and your own Apple ID (with a
 free Apple ID it must be refreshed every 7 days). Step by step, and what works on iPhone so far:
 [docs/install-ios.md](docs/install-ios.md). Not yet tested on a real iPhone.

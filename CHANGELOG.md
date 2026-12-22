@@ -3,6 +3,74 @@
 All notable changes to MEM. Versions follow [SemVer](https://semver.org/); before 1.0 the wire
 format may change between minor versions.
 
+## [Unreleased]
+
+## [mem.120] — 2026-12-22
+
+### Added
+
+- **Photos for Mini Apps:** a Mini App can show a photo button. The camera opens on MEM's own
+  screen, and only when you tap it; you see the photo before it goes. It is small (about
+  480 pixels, at most 11 KiB) and carries no location or other camera details, so it travels
+  like a message, also without Internet. The camera's full-size picture is deleted at once.
+  The install screen says when a Mini App can ask for photos.
+- **Settings for Mini App camera use:** *Settings → Experimental* can turn barcode scanning and
+  photos off for all Mini Apps.
+- **Container image of `mem-botd`:** each release publishes `ghcr.io/abitcipher/mem-botd:<tag>`,
+  so a Mini App's service can run its MEM node beside it without building Rust
+  (`crates/mem-botd/Dockerfile`; see "Running the node in a container" in `docs/mini-apps.md`).
+
+### Changed
+
+- **Installing a Mini App, on one screen:** what it can do is a few plain lines, and the button
+  is always in reach. *What it sends* says what its requests are for in the developer's words
+  (`title` in an action's schema); their technical names and data are behind *Details*.
+  `mem-extpack pack` refuses an action without a title. An
+  update marks what is new, or says that it asks for nothing new, and warns if the Mini App now
+  talks to another service.
+- **Bigger Mini Apps:** a package may now declare 128 actions (was 32), and its screen and its
+  schemas together may each take 256 KiB (was 64 KiB). Packages within the old limits work
+  everywhere as before; an older MEM refuses a bigger one, so its users must update MEM first.
+- **Mini Apps with many actions stay quick:** a request or an answer now prepares only the
+  schema it needs, not every schema of the package.
+- **Mini App scanner screen:** the list of scanned codes now lies over the camera picture, in
+  a see-through panel that scrolls and shows the newest code first. The fixed hint text is gone:
+  short tips appear at the top and fade out after enough time to read them, including when no
+  code is found and which way to turn the phone when a code is tilted. Tap a tip, or the help
+  button, for how to scan (distance, holding level, light, privacy).
+- **Request times for a Mini App's service:** `mem-botd` now tells the service when a request
+  was made by the phone's clock (`sent_at`, from the message's signed id), how long it
+  travelled (`age_ms`) and when the node received it (`received_at`). The phone's clock is
+  its owner's claim, so a service can check it against the other two (spec/botd-link.md).
+- **Elixir client for a Mini App's service:** the samples now use the
+  [`mem_bot`](https://hex.pm/packages/mem_bot) package from Hex instead of a copied
+  `lib/mem_bot.ex`, and the Mini App guide says to add the package.
+
+### Fixed
+
+- **A Mini App that was removed can be installed again:** its service's node ignored the new
+  introduction of a user it already knew, so the phone waited for ever. The service's node needs
+  the update, not the phone.
+- **Installing a Mini App on Android 7:** the system file picker there ignores a tap on a file.
+  A `.memext` file now also opens in MEM straight from a file manager, a download or a message,
+  and the Mini Apps screen says so (and that a long-press, then Open, works in that picker).
+- **Mini App scan and photo buttons:** a second tap while the camera was still opening opened
+  a second camera screen, and the Mini App's service got the same code twice, as two separate
+  requests. The button now ignores taps while its camera screen is open.
+- **Hub connection that went quiet:** when the path to the hub died without a proper close (a
+  phone waking from sleep, a router that forgot the connection), MEM kept treating it as open.
+  Messages went nowhere until the system gave up on the connection, which can take half an
+  hour. MEM now expects the hub to answer within 30 seconds of a ping or an upload; if it
+  doesn't, MEM reconnects and sends again. When you open MEM, it checks the connection at
+  once, and if it was waiting to reconnect (up to a minute after a long sleep) it dials
+  straight away.
+- **Scan button took an earlier code on slow phones:** pressing Scan right after moving to
+  the next pack could take the code still outlined from the previous picture, so one pack was
+  counted twice and the next one missed. The button now waits (up to 4 seconds, with a spinner)
+  for a picture taken after the press that shows a code.
+- **Security update of `wasmtime` to 51.0.2** (RUSTSEC-2026-0691, -0692 and -0693). Mini App
+  code runs in it.
+
 ## [mem.107] — 2026-11-19
 
 ### Added
