@@ -386,9 +386,11 @@ user.
 1. In MEM: **Settings → Experimental → Mini Apps** on.
 2. Get the `.memext` file onto the phone: a download, a file share, a cable.
 3. Open the top-right menu, then **Mini Apps → Install from file**, and choose the file.
-4. MEM shows what the package is and may do before installing: its name and version, the
-   developer's fingerprint, your service, what each action sends and how long its requests
-   live, and the web origins. The user confirms.
+4. MEM shows what the package is and may do before installing, on one screen: its name,
+   version and description, what it can do (send to your service, scan, take photos, open web
+   pages), your service's and the developer's fingerprints. What each action sends, and how
+   long its requests live, is one tap away under *All requests*. The user confirms. Keep the
+   description to a sentence or two, so everything fits.
 5. The Mini App appears in the list, "Linking…" until your node has accepted its persona, then
    "Linked". Open it: the screen shows your state, and the requests on their way are listed
    under it with how the last answer travelled.
@@ -429,7 +431,8 @@ travel through MEM end to end; only loading the page itself uses the Internet.
 
 - Sign with the **same developer key**, the **same id** and a **higher version**. Phones refuse
   an update signed by another key (`developer_changed`) and a lower version (`downgrade`).
-  Before installing, they show "Updates version N to M" and the developer fingerprint.
+  Before installing, they show "Updates version N to M", mark what is new (a camera use, a web
+  page, new or changed actions) or say that nothing is, and warn if the service is another one.
 - Keep old actions working for a while: phones update when their users install the new file,
   not all at once.
 - Keep the same service card, which means the same `mem-botd` profile. A new card means a new
