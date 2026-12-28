@@ -187,6 +187,21 @@ Rules for all data:
 Schemas use standard JSON Schema; draft 2020-12 is the default. Nothing is fetched from the
 network, so `$ref` works only inside the same schema.
 
+### A number on the Mini App's row
+
+If things can wait for the user, mark one top-level whole number of the state schema with
+`"x-badge": true`:
+
+```json
+"waiting": { "type": "integer", "minimum": 0, "x-badge": true }
+```
+
+MEM shows that number on the Mini App's row and in its main menu, and counts the Mini App on
+MEM's icon if the user lets it. Send it with any `state` update, an answer or a push; 0 takes it
+away, and an update without the field leaves it as it is. Count what the user has to do, not
+news, and send the new number when somebody else did it. The number stays on the phone until the
+next one, also after a restart. It shows no sound or message by itself, and at most 9999.
+
 ## 5. Step 3: the screen
 
 The screen is a Remote Flutter Widgets library in text form. MEM renders it with the latest

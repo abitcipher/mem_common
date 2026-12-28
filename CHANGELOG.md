@@ -5,6 +5,14 @@ format may change between minor versions.
 
 ## [Unreleased]
 
+## [mem.121] — 2026-12-28
+
+### Added
+
+- **Numbers on Mini Apps:** a Mini App can show how many things wait for you, on its row and in
+  the main menu; the MEM logo then carries a dot. The setting *Number on the app icon* counts
+  these Mini Apps too. The number is kept on this phone only.
+
 ## [mem.120] — 2026-12-22
 
 ### Added
